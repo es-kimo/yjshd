@@ -10,6 +10,7 @@ import Link from "next/link";
 const NaverMapWrapper = dynamic(() => import("./components/NaverMapWrapper"));
 const ImageLightbox = dynamic(() => import("./components/ImageLightbox"));
 const TheCarousel = dynamic(() => import("./components/TheCarousel"));
+const YoutubeEmbed = dynamic(() => import("./components/YoutubeEmbed").then((m) => m.YoutubeEmbed));
 
 const gridCn = ["", "", "sm:grid-cols-2", "grid-cols-2 md:grid-cols-3", "sm:grid-cols-4"];
 
@@ -27,6 +28,23 @@ const imageVariants = cva("w-11/12 mx-auto my-5", {
     size: "default",
   },
 });
+
+/**
+ * 각 size 변형이 실제로 차지하는 최대 표시 너비입니다.
+ *
+ * `sizes`를 주지 않으면 next/image가 1x/2x 고정 srcSet으로 떨어져
+ * 640px로 그려질 이미지에 `w=3840` 변형을 내려받습니다.
+ * (실측: 513KB 중 502KB, 98%가 낭비)
+ *
+ * 본문 컬럼은 모바일 708px / sm 이상 800px이고, 이미지는 그 안에서 w-11/12 또는 sm:w-4/5입니다.
+ */
+const imageSizes: Record<string, string> = {
+  default: "(max-width: 767px) 92vw, 640px",
+  full: "(max-width: 767px) 92vw, 800px",
+  xs: "130px",
+  icon: "180px",
+  square: "(max-width: 767px) 46vw, 400px",
+};
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -110,15 +128,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     pre(properties) {
       return <pre {...properties}></pre>;
     },
-    Image: ({ size, className, ...props }) => {
+    Image: ({ size, className, sizes, ...props }) => {
       return (
         <ImageLightbox grid={1} preserveSize>
-          <Image {...(props as ImageProps)} className={cn(imageVariants({ size, className }))} />
+          <Image {...(props as ImageProps)} sizes={sizes ?? imageSizes[size ?? "default"]} className={cn(imageVariants({ size, className }))} />
         </ImageLightbox>
       );
     },
-    ImageWithoutLightbox: ({ size = "full", className, ...props }) => {
-      return <Image {...(props as ImageProps)} className={cn(imageVariants({ size, className }))} />;
+    ImageWithoutLightbox: ({ size = "full", className, sizes, ...props }) => {
+      return <Image {...(props as ImageProps)} sizes={sizes ?? imageSizes[size]} className={cn(imageVariants({ size, className }))} />;
     },
     Lead(properties) {
       return <p {...properties} className="text-xl text-muted-foreground"></p>;
@@ -188,18 +206,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       );
     },
     Video({ src, ...props }) {
-      return (
-        <iframe
-          width="100%"
-          src={src}
-          title="YouTube video player"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-          className="mt-4 aspect-video"
-          {...props}
-        ></iframe>
-      );
+      return <YoutubeEmbed src={src} {...props} />;
     },
     NaverMap({ zoom, width }) {
       return <NaverMapWrapper lat={37.5512848} lng={126.8487854} zoom={zoom} width={width} />;

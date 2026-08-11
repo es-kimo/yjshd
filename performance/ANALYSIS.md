@@ -48,17 +48,29 @@ blog 역시 실제로는 시스템 폰트로 렌더링되고 있었습니다.
 빌드가 실패합니다. `lib/static-params.ts`가 `app/(dynamic)`을 훑어 해당 경로를 제외합니다.
 목록을 하드코딩하지 않으므로 `(dynamic)`에 페이지를 추가해도 빌드가 깨지지 않습니다.
 
-### 남은 과제 (영향도 순)
+### 2차 최적화에서 처리한 것 (2026-08-10)
 
-1. **콘텐츠 이미지 160MB / 131장** (평균 1.2MB, 최대 3.5MB) — 리사이즈 + 사전 webp 변환 필요.
+| 항목                             | 결과                                                        |
+| -------------------------------- | ----------------------------------------------------------- |
+| 이미지 과대 서빙                 | ✅ `sizes` 지정 — 절감 여지 1,114KB → 113KB                 |
+| YouTube 서드파티 1,080KB         | ✅ 파사드로 교체 — **0KB** (`loading="lazy"`만으론 효과 없었음) |
+| 게시판 47개 동적 import          | ✅ 빌드타임 JSON — 콜드 94~102ms → 78~82ms                   |
+| `metadataBase` 미설정            | ✅ 설정 — 빌드 경고 제거                                     |
+
+6개 페이지 평균 전송량 **531KB → 348KB (−34%)**.
+자세한 수치와 되돌린 시도(AVIF / `priority` / `cacheComponents`)는 [README.md](./README.md) 참고.
+
+**"원본 이미지 160MB 리사이즈"는 오진이었습니다.** 실제 원인은 소스 크기가 아니라
+`sizes` 누락이었고(640px 자리에 `w=3840` 서빙), 바이너리를 건드리지 않고 해결됐습니다.
+
+### 남은 과제
+
+1. **콘텐츠 원본 이미지 160MB / 131장** — 전송량은 해결됐지만 저장소·배포 크기와
+   next/image 최적화 콜드 비용(콜드 780ms → 캐시 1.5ms)은 그대로입니다.
    `public/`도 `drawing.png` 2.7MB, `clinic-marker.png` 2.4MB로 과대합니다.
-2. **LCP 이미지에 `priority` 없음** — 홈의 `mission.png`가 `loading="lazy"`,
-   `/1.소개/3.연세정성내과 소개`는 이미지 84장이 전부 lazy입니다.
-3. **YouTube 임베드가 lazy 없이 로드** — `<Video>` 하나가 서드파티 1,080KB를 끌어옵니다
-   (youtube / doubleclick / ytimg). `loading="lazy"` 또는 파사드 패턴 권장.
-4. **게시판 47개 글 메타데이터를 매 요청 동적 import** — Next 16 `cacheComponents` + `use cache`로
-   정적 셸 분리 가능. (16.0.10에서 `cacheComponents`, `cacheLife`, `useCache` 지원 확인함)
-5. **`metadataBase` 미설정** — OG 이미지가 `localhost:3000`으로 해석됩니다 (빌드 경고).
+2. **`structure.ts` top-level await** — 모듈 로드 시 content 트리 전체를 fs 스캔합니다.
+3. **`/4.게시판`이 여전히 동적** — `searchParams` 때문입니다. `cacheComponents`는
+   `dynamicParams = false`와 호환되지 않아 보류했습니다.
 
 ---
 

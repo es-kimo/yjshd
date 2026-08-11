@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "prebuild": "tsx lib/generate-nav-data.ts",
+    "prebuild": "tsx lib/generate-nav-data.ts && tsx lib/generate-board-data.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint ."

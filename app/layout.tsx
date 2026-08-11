@@ -3,6 +3,9 @@ import "@/styles/globals.css";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  // 없으면 OG/트위터 이미지가 localhost:3000으로 해석됩니다.
+  // 하위 페이지들이 alternates.canonical에 쓰는 도메인과 동일하게 맞췄습니다.
+  metadataBase: new URL("https://yonsei-jshd.com"),
   title: {
     template: "%s | 연세정성내과의원",
     default: "연세정성내과의원",

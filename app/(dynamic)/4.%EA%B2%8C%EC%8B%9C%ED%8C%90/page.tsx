@@ -1,7 +1,6 @@
 import Pagination from "@/components/Pagination";
-import { getPostMetadata } from "@/lib/metadata";
+import boardData from "@/lib/board-data.json";
 import { formatPostDate } from "@/common/lib/date";
-import { getSlugsByCategory } from "@/common/structure/utils";
 import { Badge } from "@/components/ui/badge";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -27,17 +26,9 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
   const { page } = await searchParams;
   const now = new Date();
 
-  /* 글 메타 읽기 */
-  const slugs = await getSlugsByCategory(category);
-  const posts = await Promise.all(
-    slugs.map(async (slug) => {
-      const meta = await getPostMetadata({ category, slug });
-      return { ...meta, id: `${meta.other.createdAt}-${slug}`, slug };
-    }),
-  ).then((l) => l.sort((a, b) => new Date(b.other.createdAt).getTime() - new Date(a.other.createdAt).getTime()));
-
-  /* 공지 우선 */
-  const ordered = [...posts.filter((p) => p.pinned), ...posts.filter((p) => !p.pinned)];
+  /* 글 메타는 prebuild(`lib/generate-board-data.ts`)에서 추출·정렬해둡니다.
+     요청마다 47개를 `await import()`하면 콜드 스타트가 +85ms였습니다. */
+  const ordered = boardData.posts;
 
   /* 페이지네이터 */
   const totalPages = Math.ceil(ordered.length / pageSize);
@@ -64,15 +55,15 @@ export default async function BoardPage({ searchParams }: { searchParams: Promis
 
         <ul className="divide-y divide-gray-200">
           {pageItems.map((post) => (
-            <li key={post.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between">
+            <li key={`${post.createdAt}-${post.slug}`} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between">
               <div className="flex items-center gap-2">
                 {post.pinned && <Badge variant="destructive">공지</Badge>}
                 <Link href={`/${category}/${post.slug}`} className="text-sm sm:text-[17px] text-gray-800 hover:text-blue-600 transition-colors line-clamp-1">
-                  {String(post.title)}
+                  {post.title}
                 </Link>
-                {isNew(post.other.createdAt) && <span className="bg-primary/10 text-primary text-[11px] px-1 rounded">New</span>}
+                {isNew(post.createdAt) && <span className="bg-primary/10 text-primary text-[11px] px-1 rounded">New</span>}
               </div>
-              <span className="text-sm text-gray-500 mt-1 sm:mt-0">{formatPostDate(post.other.createdAt)}</span>
+              <span className="text-sm text-gray-500 mt-1 sm:mt-0">{formatPostDate(post.createdAt)}</span>
             </li>
           ))}
         </ul>
