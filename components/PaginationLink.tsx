@@ -1,5 +1,5 @@
-import { buttonVariants, type ButtonProps } from "@workspace/ui/components/button";
-import { cn } from "@workspace/ui/lib/utils";
+import { buttonVariants, type ButtonProps } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 type PaginationLinkProps = {

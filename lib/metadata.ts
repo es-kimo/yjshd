@@ -1,4 +1,4 @@
-import { PostMetadata } from "@workspace/common/content/metadata.types";
+import { PostMetadata } from "@/common/content/metadata.types";
 import { ComponentType } from "react";
 
 export const PAGE_H1 = "연세정성내과의원";

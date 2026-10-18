@@ -1,5 +1,5 @@
 import { TheHeader } from "@/components/TheHeader";
-import { SubCategoryParams } from "@workspace/common/structure/params.types";
+import { SubCategoryParams } from "@/common/structure/params.types";
 
 export async function generateMetadata() {
   return {

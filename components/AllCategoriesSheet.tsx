@@ -1,11 +1,11 @@
 import { PAGE_H1 } from "@/lib/metadata";
 import navigationData from "@/lib/navigation-data.json";
-import { removeNumbering } from "@workspace/common/lib/string-utils";
-import { decodeURIS } from "@workspace/common/lib/uri";
-import { DefaultParams } from "@workspace/common/structure/params.types";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@workspace/ui/components/accordion";
-import { Button } from "@workspace/ui/components/button";
-import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@workspace/ui/components/sheet";
+import { removeNumbering } from "@/common/lib/string-utils";
+import { decodeURIS } from "@/common/lib/uri";
+import { DefaultParams } from "@/common/structure/params.types";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import Link from "next/link";
 

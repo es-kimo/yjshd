@@ -2,9 +2,9 @@ import { PostBreadcrumb } from "@/components/PostBreadcrumb";
 import { TableOfContents } from "@/components/TableOfContents";
 import { getMdxContent } from "@/lib/content";
 import { getPostContent, getPostMetadata } from "@/lib/metadata";
-import { decodeURIS } from "@workspace/common/lib/uri";
+import { decodeURIS } from "@/common/lib/uri";
 import { staticSlugParams } from "@/lib/static-params";
-import { type SlugParams } from "@workspace/common/structure/params.types";
+import { type SlugParams } from "@/common/structure/params.types";
 import { Metadata } from "next";
 
 export function generateStaticParams() {

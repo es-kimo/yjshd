@@ -1,5 +1,5 @@
-import { categoryParams, slugParams, subCategoryParams } from "@workspace/common/structure/params";
-import type { CategoryParams, SlugParams, SubCategoryParams } from "@workspace/common/structure/params.types";
+import { categoryParams, slugParams, subCategoryParams } from "@/common/structure/params";
+import type { CategoryParams, SlugParams, SubCategoryParams } from "@/common/structure/params.types";
 import fs from "fs";
 import path from "path";
 

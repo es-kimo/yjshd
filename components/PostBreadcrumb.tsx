@@ -1,6 +1,6 @@
-import { removeNumbering } from "@workspace/common/lib/string-utils";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@workspace/ui/components/breadcrumb";
-import { Skeleton } from "@workspace/ui/components/skeleton";
+import { removeNumbering } from "@/common/lib/string-utils";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 
 export const PostBreadcrumb = ({ className, category, subCategory, isLink = true }: { className?: string; category?: string; subCategory?: string; isLink?: boolean }) => {

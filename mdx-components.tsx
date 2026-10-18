@@ -1,5 +1,5 @@
-import { formatPostDate } from "@workspace/common/lib/date";
-import { cn } from "@workspace/ui/lib/utils";
+import { formatPostDate } from "@/common/lib/date";
+import { cn } from "@/lib/utils";
 import { cva } from "class-variance-authority";
 import { Link as LinkIcon } from "lucide-react";
 import type { MDXComponents } from "mdx/types";

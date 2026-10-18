@@ -1,7 +1,7 @@
 import { TheHeader } from "@/components/TheHeader";
 import { ScrollButton } from "@/components/ScrollButton";
-import { SubCategoryParams } from "@workspace/common/structure/params.types";
-import { Button } from "@workspace/ui/components/button";
+import { SubCategoryParams } from "@/common/structure/params.types";
+import { Button } from "@/components/ui/button";
 import { ArrowRight, Clock, MapPin, Phone } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";

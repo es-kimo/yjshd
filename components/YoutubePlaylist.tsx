@@ -1,6 +1,6 @@
-import { AspectRatio } from "@workspace/ui/components/aspect-ratio";
-import { Button } from "@workspace/ui/components/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@workspace/ui/components/card";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Calendar, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

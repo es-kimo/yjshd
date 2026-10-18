@@ -1,8 +1,8 @@
 import Pagination from "@/components/Pagination";
 import { getPostMetadata } from "@/lib/metadata";
-import { formatPostDate } from "@workspace/common/lib/date";
-import { getSlugsByCategory } from "@workspace/common/structure/utils";
-import { Badge } from "@workspace/ui/components/badge";
+import { formatPostDate } from "@/common/lib/date";
+import { getSlugsByCategory } from "@/common/structure/utils";
+import { Badge } from "@/components/ui/badge";
 import { Metadata } from "next";
 import Link from "next/link";
 

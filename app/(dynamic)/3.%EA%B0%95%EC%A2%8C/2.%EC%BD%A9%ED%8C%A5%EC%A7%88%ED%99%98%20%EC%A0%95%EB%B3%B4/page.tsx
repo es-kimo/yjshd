@@ -1,11 +1,11 @@
 import { getMdxContent } from "@/lib/content";
 import { getPostMetadata } from "@/lib/metadata";
-import { formatPostDate } from "@workspace/common/lib/date";
-import { getSlugsByCategoryAndSubCategory } from "@workspace/common/structure/utils";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@workspace/ui/components/accordion";
-import { Badge } from "@workspace/ui/components/badge";
-import { Button } from "@workspace/ui/components/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
+import { formatPostDate } from "@/common/lib/date";
+import { getSlugsByCategoryAndSubCategory } from "@/common/structure/utils";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { Metadata } from "next";
 

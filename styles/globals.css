@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98.5%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 216 50.63% 30.98%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 0 0 31%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --code-block-border: #d9d9d9;
+    --code-block-bg: #f8fafc;
+    --inline-code-background: #f1f1f1;
+    --inline-code-foreground: #7a5518;
+    --markdown-link: #4f7394;
+    --markdown-link-hover: #365d80;
+    --markdown-soft-border: rgba(15, 23, 42, 0.12);
+    --markdown-soft-surface: rgba(15, 23, 42, 0.025);
+    --markdown-panel-background: rgba(255, 255, 255, 0.72);
+    --markdown-panel-raised: rgba(255, 255, 255, 0.78);
+    --markdown-panel-hover: rgba(79, 115, 148, 0.07);
+    --markdown-panel-active: rgba(79, 115, 148, 0.1);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --code-block-border: #181a1f;
+    --code-block-bg: #282c34;
+    --inline-code-background: #161616;
+    --inline-code-foreground: #d7ba7d;
+    --markdown-link: #6a9fcb;
+    --markdown-link-hover: #8ab7dc;
+    --markdown-soft-border: rgba(255, 255, 255, 0.1);
+    --markdown-soft-surface: rgba(255, 255, 255, 0.02);
+    --markdown-panel-background: rgba(255, 255, 255, 0.025);
+    --markdown-panel-raised: rgba(255, 255, 255, 0.035);
+    --markdown-panel-hover: rgba(106, 159, 203, 0.08);
+    --markdown-panel-active: rgba(106, 159, 203, 0.12);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  :root {
+    --blog-max-w: 650px;
+    --yjshd-max-w: 1440px;
+    --header-h: 72px;
+    --sub-header-h: 40px;
+  }
+}
+
+@layer components {
+  /* .fade-transition {
+    @apply transition-[visibility,_opacity,_height,_margin,_padding] duration-500 delay-1000;
+  } */
+
+  .readability {
+    line-height: 1.75rem;
+    word-break: keep-all;
+    text-align: justify;
+    letter-spacing: -0.025em;
+  }
+
+  code[data-theme*=" "],
+  code[data-theme*=" "] span {
+    color: var(--shiki-light);
+    background-color: var(--code-block-bg);
+  }
+
+  .dark code[data-theme*=" "],
+  .dark code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+    background-color: var(--code-block-bg);
+  }
+
+  code[data-line-numbers] {
+    counter-reset: line;
+  }
+
+  code[data-line-numbers] > [data-line]::before {
+    counter-increment: line;
+    content: counter(line);
+
+    /* Other styling */
+    display: inline-block;
+    width: 0.75rem;
+    margin-right: 2rem;
+    text-align: right;
+    color: gray;
+  }
+
+  code[data-line-numbers-max-digits="2"] > [data-line]::before {
+    width: 1.25rem;
+  }
+
+  code[data-line-numbers-max-digits="3"] > [data-line]::before {
+    width: 1.75rem;
+  }
+
+  code[data-line-numbers-max-digits="4"] > [data-line]::before {
+    width: 2.25rem;
+  }
+}
+
+/* ── Print ──────────────────────────────────────────────────────────────── */
+@media print {
+  /* Force light theme colors */
+  :root {
+    color-scheme: light !important;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 0 0 31%;
+    --border: 214.3 31.8% 91.4%;
+  }
+
+  /* Reset page layout */
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Remove outer padding/container & DynamicIsland */
+  .max-w-blog {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hide non-print elements */
+  [data-dynamic-island],
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Links — keep text, remove underline */
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+
+  /* Page margins */
+  @page {
+    size: A4;
+    margin: 15mm 18mm;
+  }
+}

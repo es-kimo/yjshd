@@ -1,5 +1,5 @@
 import { TheHeader } from "@/components/TheHeader";
-import { type CategoryParams } from "@workspace/common/structure/params.types";
+import { type CategoryParams } from "@/common/structure/params.types";
 
 export async function generateMetadata() {
   return {

@@ -1,9 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { compile } from "@mdx-js/mdx";
-import { remarkExtractHeadings } from "@workspace/common/content/heading";
-import { categories, subCategoriesMap } from "@workspace/common/structure/structure";
-import { getSlugsByCategoryAndSubCategory } from "@workspace/common/structure/utils";
+import { remarkExtractHeadings } from "@/common/content/heading";
+import { categories, subCategoriesMap } from "@/common/structure/structure";
+import { getSlugsByCategoryAndSubCategory } from "@/common/structure/utils";
 import type { NavigationData, CategoryData, SubCategoryData, Heading } from "./navigation-data.types";
 
 async function getMdxHeadings({ category, subCategory }: { category: string; subCategory: string }): Promise<Heading[]> {

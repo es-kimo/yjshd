@@ -1,5 +1,5 @@
 import Footer from "@/components/TheFooter";
-import "@workspace/ui/globals.css";
+import "@/styles/globals.css";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

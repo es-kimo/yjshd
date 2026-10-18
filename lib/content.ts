@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
 import { cache } from "react";
-import { remarkExtractHeadings } from "@workspace/common/content/heading";
-import { remarkExtractContent } from "@workspace/common/content/content";
+import { remarkExtractHeadings } from "@/common/content/heading";
+import { remarkExtractContent } from "@/common/content/content";
 import { compile } from "@mdx-js/mdx";
 
 export type Heading = {

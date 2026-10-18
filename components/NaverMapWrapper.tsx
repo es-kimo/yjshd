@@ -1,7 +1,7 @@
 "use client";
 
 import { ViewOnMapButton } from "@/components/ViewOnMapButton";
-import { Skeleton } from "@workspace/ui/components/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import Script from "next/script";
 import { useCallback, useEffect, useState } from "react";
 import NaverMap from "./NaverMap";

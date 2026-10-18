@@ -3,7 +3,7 @@ import Pagination from "@/components/Pagination";
 import PaginationLink from "@/components/PaginationLink";
 import YoutubePlaylist from "@/components/YoutubePlaylist";
 import { VideoItem } from "@/lib/youtube";
-import { Badge } from "@workspace/ui/components/badge";
+import { Badge } from "@/components/ui/badge";
 
 interface VideosSectionProps {
   page?: string;

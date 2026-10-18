@@ -1,13 +1,13 @@
 import { AllCategoriesSheet } from "@/components/AllCategoriesSheet";
 import { PAGE_H1 } from "@/lib/metadata";
 import navigationData from "@/lib/navigation-data.json";
-import { removeNumbering } from "@workspace/common/lib/string-utils";
-import { decodeURIS } from "@workspace/common/lib/uri";
-import { DefaultParams } from "@workspace/common/structure/params.types";
-import { categories } from "@workspace/common/structure/structure";
-import { Button } from "@workspace/ui/components/button";
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@workspace/ui/components/navigation-menu";
-import { cn } from "@workspace/ui/lib/utils";
+import { removeNumbering } from "@/common/lib/string-utils";
+import { decodeURIS } from "@/common/lib/uri";
+import { DefaultParams } from "@/common/structure/params.types";
+import { categories } from "@/common/structure/structure";
+import { Button } from "@/components/ui/button";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { Fragment, type HTMLAttributes } from "react";
 

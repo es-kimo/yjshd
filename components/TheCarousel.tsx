@@ -1,10 +1,10 @@
 "use client";
 
 import { Children, isValidElement, useMemo } from "react";
-import type { CarouselApi } from "@workspace/ui/components/carousel";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@workspace/ui/components/carousel";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@workspace/ui/components/dialog";
-import { cn } from "@workspace/ui/lib/utils";
+import type { CarouselApi } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
 

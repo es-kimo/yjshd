@@ -1,5 +1,5 @@
 import PaginationLink from "@/components/PaginationLink";
-import { Pagination as PaginationRoot, PaginationContent, PaginationItem } from "@workspace/ui/components/pagination";
+import { Pagination as PaginationRoot, PaginationContent, PaginationItem } from "@/components/ui/pagination";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface PaginationProps {
