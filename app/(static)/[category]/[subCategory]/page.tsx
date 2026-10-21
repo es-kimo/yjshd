@@ -1,10 +1,13 @@
 import { PostBreadcrumb } from "@/components/PostBreadcrumb";
+import { SubCategoryPostList } from "@/components/SubCategoryPostList";
 import { TableOfContents } from "@/components/TableOfContents";
 import { getMdxContent } from "@/lib/content";
 import { getPostContent, getPostMetadata } from "@/lib/metadata";
+import { removeNumbering } from "@/common/lib/string-utils";
 import { decodeURIS } from "@/common/lib/uri";
 import { staticSubCategoryParams } from "@/lib/static-params";
 import { SubCategoryParams } from "@/common/structure/params.types";
+import { hasSubCategoryPage } from "@/common/structure/utils";
 import { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -14,6 +17,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<SubCategoryParams> }): Promise<Metadata> {
   const { category, subCategory } = await params;
   const [decodedCategory, decodedSubCategory] = decodeURIS(category, subCategory);
+
+  if (!hasSubCategoryPage(decodedCategory, decodedSubCategory)) {
+    const title = removeNumbering(decodedSubCategory);
+    const description = `연세정성내과의 ${removeNumbering(decodedCategory)} - ${title} 글 모음입니다.`;
+    return {
+      title,
+      description,
+      keywords: ["연세정성내과", removeNumbering(decodedCategory), title],
+      openGraph: { title, description, type: "website", locale: "ko_KR", siteName: "연세정성내과" },
+      alternates: { canonical: `https://yonsei-jshd.com/${category}/${subCategory}` },
+    };
+  }
 
   const metadata = await getPostMetadata({ category: decodedCategory, subCategory: decodedSubCategory });
   const title = `${metadata.title}`;
@@ -58,6 +73,11 @@ export async function generateMetadata({ params }: { params: Promise<SubCategory
 export default async function Page({ params }: { params: Promise<SubCategoryParams> }) {
   const { category, subCategory } = await params;
   const [decodedCategory, decodedSubCategory] = decodeURIS(category, subCategory);
+
+  if (!hasSubCategoryPage(decodedCategory, decodedSubCategory)) {
+    return <SubCategoryPostList category={decodedCategory} subCategory={decodedSubCategory} />;
+  }
+
   const { headings } = await getMdxContent({ category: decodedCategory, subCategory: decodedSubCategory });
 
   const Post = await getPostContent({ category: decodedCategory, subCategory: decodedSubCategory });
