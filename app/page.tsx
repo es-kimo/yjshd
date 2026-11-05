@@ -232,15 +232,7 @@ export default async function Page() {
               <br className="lg:hidden" />
               <span className="hidden lg:inline"> · </span>휴진일에도 인공신장실은 정상 진료합니다.
             </p>
-            <ClosureNotice className="mb-6 mt-4 lg:mb-8 lg:mt-5" />
-            <div className="flex gap-2 lg:gap-2.5">
-              <Pill href={PHONE_HREF} className="flex-1 lg:flex-none">
-                전화하기
-              </Pill>
-              <Pill href="#visit" tone="line" className="flex-1 lg:flex-none lg:bg-yj-navy lg:text-white lg:ring-0">
-                오시는 길
-              </Pill>
-            </div>
+            <ClosureNotice className="mt-4 lg:mt-5" />
           </div>
         </div>
       </section>
