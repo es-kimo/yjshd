@@ -1,5 +1,6 @@
 import { getLatestNotices, getLectureCategoryCounts, getUpcomingHolidays } from "@/components/home/data";
 import { BookCarousel, type Book } from "@/components/home/BookCarousel";
+import { ClosureLink, ClosureNotice } from "@/components/home/ClosureLink";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { CLINIC_HOURS, PHONE, PHONE_HREF } from "@/components/home/today";
 import { TodayFloat, TodayStrip } from "@/components/home/TodayStatus";
@@ -226,11 +227,12 @@ export default async function Page() {
                 ))}
               </tbody>
             </table>
-            <p className="mb-6 mt-3.5 text-[15px] text-yj-sub lg:mb-8 lg:mt-4 lg:text-[17px]">
+            <p className="mt-3.5 text-[15px] text-yj-sub lg:mt-4 lg:text-[17px]">
               점심시간 {CLINIC_HOURS.lunch}
               <br className="lg:hidden" />
               <span className="hidden lg:inline"> · </span>휴진일에도 인공신장실은 정상 진료합니다.
             </p>
+            <ClosureNotice className="mb-6 mt-4 lg:mb-8 lg:mt-5" />
             <div className="flex gap-2 lg:gap-2.5">
               <Pill href={PHONE_HREF} className="flex-1 lg:flex-none">
                 전화하기
@@ -433,10 +435,12 @@ export default async function Page() {
             <Pill href={`${ABOUT_URL}#오시는길/진료시간`} className="flex-1 lg:flex-none">
               지도 보기
             </Pill>
+            <ClosureLink variant="button" label="휴진 확인" className="flex-1 lg:flex-none" />
             <Pill href={PHONE_HREF} tone="line" className="hidden lg:inline-flex">
               전화로 길 묻기
             </Pill>
           </div>
+          <p className="mt-3 text-[15px] text-yj-sub lg:text-[17px]">오시기 전에 임시 휴진 여부를 확인해 주세요.</p>
         </div>
         <div className="relative hidden h-[460px] w-[620px] flex-none overflow-hidden rounded-[28px] bg-yj-panel lg:block">
           <Image src={corridor} alt="병원 입구 복도" fill sizes="620px" className="object-cover" />

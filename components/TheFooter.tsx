@@ -1,3 +1,4 @@
+import { ClosureLink } from "@/components/home/ClosureLink";
 import { CLINIC_HOURS, PHONE, PHONE_HREF } from "@/components/home/today";
 import Link from "next/link";
 
@@ -39,6 +40,7 @@ export default function Footer() {
               <br />
               야간 투석 월·수·금
             </p>
+            <ClosureLink variant="text" className="mt-1.5 lg:mt-2" />
           </div>
 
           <nav aria-label="바로가기">
