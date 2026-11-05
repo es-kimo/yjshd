@@ -204,7 +204,7 @@ export default async function Page() {
                 <tr className="text-sm font-semibold text-yj-sub lg:text-base">
                   <th className="w-[92px] pb-2.5 text-left font-semibold lg:w-[190px] lg:pb-3">구분</th>
                   {DAYS.map((d) => (
-                    <th key={d} className="pb-2.5 font-semibold lg:pb-3">
+                    <th key={d} className={cn("pb-2.5 font-semibold lg:pb-3", d === "일" && "text-yj-sun")}>
                       {d}
                     </th>
                   ))}

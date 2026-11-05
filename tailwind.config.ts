@@ -35,6 +35,7 @@ const config = {
           deep: "#132657",
           teal: "#0B7F70",
           tint: "#EEF2FB",
+          sun: "#C2410C",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
