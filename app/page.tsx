@@ -13,7 +13,7 @@ import type { ReactNode } from "react";
 
 import dialysisRoom from "@/public/home/dialysis-room.jpg";
 import profile from "@/content/1.소개/1.의료진 소개/profile.png";
-import bookFood from "@/content/1.소개/1.의료진 소개/book-food.png";
+import bookFood from "@/public/home/book-food-kidney.webp";
 import bookDialysis from "@/public/home/book-dialysis-123.png";
 import paintDialysis from "@/content/1.소개/3.연세정성내과 소개/img/2025_발돋움/인공신장실/19.png";
 import paintDialysis2 from "@/content/1.소개/3.연세정성내과 소개/img/2025_발돋움/인공신장실/11.png";
