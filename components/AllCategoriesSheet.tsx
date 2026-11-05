@@ -8,12 +8,15 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 interface AllCategoriesSheetProps {
   params: Promise<DefaultParams>;
+  /** 메뉴를 여는 버튼. 없으면 기본 "메뉴보기" 버튼 */
+  trigger?: ReactNode;
 }
 
-export const AllCategoriesSheet = async ({ params }: AllCategoriesSheetProps) => {
+export const AllCategoriesSheet = async ({ params, trigger }: AllCategoriesSheetProps) => {
   const categoriesWithSubCategories = navigationData.categories.map((categoryData) => {
     const hasSubCategory = !!categoryData.subCategories.length && categoryData.category !== "4.게시판";
     return {
@@ -30,10 +33,12 @@ export const AllCategoriesSheet = async ({ params }: AllCategoriesSheetProps) =>
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" className="text-[15px] [&.active]:text-accent-foreground">
-          <Menu />
-          메뉴보기
-        </Button>
+        {trigger ?? (
+          <Button variant="ghost" className="text-[15px] [&.active]:text-accent-foreground">
+            <Menu />
+            메뉴보기
+          </Button>
+        )}
       </SheetTrigger>
       <SheetContent side="right" className="flex flex-col gap-10 overflow-scroll">
         <SheetHeader>

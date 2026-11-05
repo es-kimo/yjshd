@@ -24,6 +24,19 @@ const config = {
         yjshd: "var(--yjshd-max-w)",
       },
       colors: {
+        // 홈 리디자인(J안) 색 토큰
+        yj: {
+          ink: "#191B1F",
+          sub: "#5B616B",
+          mute: "#8A8F96",
+          line: "#E4E6EA",
+          panel: "#F4F5F7",
+          navy: "#1F3C88",
+          deep: "#132657",
+          teal: "#0B7F70",
+          tint: "#EEF2FB",
+          sun: "#C2410C",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

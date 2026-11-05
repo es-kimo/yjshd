@@ -1,102 +1,63 @@
-import { Mail, MapPin, PhoneOutgoing, Youtube } from "lucide-react";
+import { ClosureLink } from "@/components/home/ClosureLink";
+import { CLINIC_HOURS, PHONE, PHONE_HREF } from "@/components/home/today";
 import Link from "next/link";
+
+const QUICK_LINKS = [
+  { label: "진료 안내", href: "/1.소개/2.진료 안내" },
+  { label: "오시는 길", href: "/1.소개/3.연세정성내과 소개#오시는길/진료시간" },
+  { label: "비급여 진료비 고지", href: "https://www.hira.or.kr/re/diag/getNpayNotiCsuiSvcFom.do?yadmSbstKey=0M3Wbq0gEL4gce8P", external: true },
+  { label: "유튜브 @dr6302", href: "https://www.youtube.com/@dr6302", external: true },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-200 py-8">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        {/* Desktop 레이아웃 */}
-        <div className="hidden lg:grid grid-cols-[1fr_0.5fr_1fr] gap-8 mb-8">
-          {/* About */}
+    <footer className="bg-yj-panel text-[15px] leading-[1.7] text-yj-sub lg:text-[17px]">
+      <div className="mx-auto max-w-yjshd px-5 pb-10 pt-9 lg:px-20 lg:pb-[72px] lg:pt-16">
+        <div className="flex flex-col gap-6 lg:flex-row lg:justify-between lg:gap-12">
           <div>
-            <h4 className="text-xl font-semibold mb-4">연세정성내과의원</h4>
-            <p className="text-sm leading-relaxed">서울시 강서구 화곡동에 위치한 연세정성내과의원</p>
-            <p className="text-sm leading-relaxed">정성을 다하겠습니다.</p>
-            <div className="flex space-x-4 mt-4">
-              <Link href="https://www.youtube.com/@dr6302" aria-label="Youtube" target="_blank" className="flex items-center space-x-2">
-                <Youtube size={20} className="hover:text-white transition" />
-                <span className="text-sm">유튜브 채널</span>
-              </Link>
-            </div>
+            <Link href="/" className="text-[19px] font-bold tracking-[-0.045em] text-yj-ink lg:text-[23px]">
+              연세정성내과
+            </Link>
+            <p className="mt-3 lg:mt-5">
+              서울시 강서구 화곡로 301 원풍빌딩 402호
+              <br />
+              <a href={PHONE_HREF} className="hover:text-yj-ink">
+                {PHONE}
+              </a>
+              {" · "}
+              <a href="mailto:yonsei-jshd@naver.com" className="hover:text-yj-ink">
+                yonsei-jshd@naver.com
+              </a>
+            </p>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="text-xl font-semibold mb-4">바로가기</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/" className="hover:underline">
-                  홈
-                </Link>
-              </li>
-              <li>
-                <Link href="/2.연세정성내과 소개/1.의료진 소개" className="hover:underline">
-                  소개
-                </Link>
-              </li>
-              <li>
-                <Link href="/2.연세정성내과 소개/2.진료 안내" className="hover:underline">
-                  진료 과목
-                </Link>
-              </li>
-              <li>
-                <Link href="/2.연세정성내과 소개/3.연세정성내과 소개" className="hover:underline">
-                  오시는 길
-                </Link>
-              </li>
-            </ul>
+            <h2 className="mb-1 font-bold text-yj-ink lg:mb-2">진료시간</h2>
+            <p>
+              월·화·수·금 {CLINIC_HOURS.full}
+              <br />
+              목·토 {CLINIC_HOURS.half} · 점심 {CLINIC_HOURS.lunch}
+              <br />
+              야간 투석 월·수·금
+            </p>
+            <ClosureLink variant="text" className="mt-1.5 lg:mt-2" />
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h4 className="text-xl font-semibold mb-4">연락처</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-center">
-                <MapPin size={18} className="mr-2" />
-                <a href={`/2.연세정성내과 소개/3.연세정성내과 소개#오시는길/진료시간`} className="hover:underline">
-                  서울시 강서구 화곡로 301 원풍빌딩 402호
-                </a>
-              </li>
-              <li className="flex items-center">
-                <PhoneOutgoing size={18} className="mr-2" />
-                <a href="tel:0226922990" className="hover:underline">
-                  02-2692-2990
-                </a>
-              </li>
-              <li className="flex items-center">
-                <Mail size={18} className="mr-2" />
-                <a href="mailto:yonsei-jshd@naver.com" className="hover:underline">
-                  yonsei-jshd@naver.com
-                </a>
-              </li>
-              <li className="text-xs text-gray-400">
-                평일 09:00 - 18:00 (점심 13:00-14:30)
-                <br />
-                목/토 09:00 - 13:00
-                <br />
-              </li>
+          <nav aria-label="바로가기">
+            <h2 className="mb-1 font-bold text-yj-ink lg:mb-2">바로가기</h2>
+            <ul className="flex flex-wrap gap-x-4 lg:flex-col">
+              {QUICK_LINKS.map(({ label, href, external }) => (
+                <li key={label}>
+                  <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="font-semibold text-yj-ink hover:underline lg:font-normal lg:text-yj-sub">
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
-        {/* Mobile 간소화 레이아웃 */}
-        <div className="flex flex-col space-y-4 lg:hidden mb-8">
-          <Link href="tel:0226922990" className="flex items-center justify-center space-x-2">
-            <PhoneOutgoing size={20} />
-            <span className="text-sm">02-2692-2990</span>
-          </Link>
-          <Link href={`/2.연세정성내과 소개/3.연세정성내과 소개#오시는길/진료시간`} className="flex items-center justify-center space-x-2">
-            <MapPin size={20} />
-            <span className="text-sm">오시는 길</span>
-          </Link>
-          <Link href="https://www.youtube.com/@dr6302" aria-label="Youtube" target="_blank" className="flex items-center justify-center space-x-2">
-            <Youtube size={20} />
-            <span className="text-sm">유튜브 채널</span>
-          </Link>
-        </div>
-
-        {/* Bottom */}
-        <div className="border-t border-gray-700 pt-4 text-center text-xs text-gray-500">© {new Date().getFullYear()} 연세정성내과의원. All rights reserved.</div>
+        <p className="mt-8 text-[13px] lg:mt-12 lg:text-[15px]">© {new Date().getFullYear()} 연세정성내과의원. All rights reserved.</p>
       </div>
     </footer>
   );
