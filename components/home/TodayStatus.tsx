@@ -1,22 +1,22 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Phone } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
-import { PHONE, PHONE_HREF, getTodayStatus, type TodayStatus } from "./today";
+import { NAVER_PLACE_URL, PHONE, PHONE_HREF, getTodayStatus, type TodayStatus } from "./today";
 
-/** 정적 빌드 시점이 아니라 방문한 날짜로 계산하기 위해 마운트 후에 채웁니다. */
-const useToday = () => {
+/** 정적 빌드 시점이 아니라 방문한 날짜로 계산하기 위해 마운트 후에 채웁니다. 공휴일 목록은 서버에서 받아 넘깁니다. */
+const useToday = (holidays: number[]) => {
   const [today, setToday] = useState<TodayStatus | null>(null);
-  useEffect(() => setToday(getTodayStatus()), []);
+  useEffect(() => setToday(getTodayStatus(new Date(), holidays)), [holidays]);
   return today;
 };
 
 const outpatientLabel = (t: TodayStatus | null) => (t ? (t.outpatient ?? "외래 휴진") : " ");
 
 /** 히어로 아래쪽에 걸치는 오늘 진료 띠 */
-export const TodayStrip = ({ className }: { className?: string }) => {
-  const t = useToday();
+export const TodayStrip = ({ holidays, className }: { holidays: number[]; className?: string }) => {
+  const t = useToday(holidays);
   return (
     <div className={cn("shadow-[0_12px_40px_rgba(19,38,87,0.16)]", className)}>
       <div className="flex lg:h-[168px]">
@@ -29,6 +29,16 @@ export const TodayStrip = ({ className }: { className?: string }) => {
           <span className="text-[15px] lg:text-[17px]">오늘 외래 진료</span>
           <span className="text-2xl font-bold leading-tight tracking-[-0.02em] lg:text-[30px]">{outpatientLabel(t)}</span>
           <span className="text-[15px] lg:text-[17px]">{t?.dialysis ?? " "}</span>
+          <a
+            href={NAVER_PLACE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="임시 휴진 확인 (네이버 플레이스, 새 탭)"
+            className="mt-1 inline-flex items-center gap-0.5 self-start text-sm underline underline-offset-2 opacity-85 hover:opacity-100 lg:text-[15px]"
+          >
+            임시 휴진 확인
+            <ArrowUpRight className="h-3.5 w-3.5 lg:h-4 lg:w-4" strokeWidth={2.2} aria-hidden="true" />
+          </a>
         </div>
         <a href={PHONE_HREF} className="hidden w-[420px] flex-col justify-center gap-1.5 bg-white px-10 lg:flex">
           <span className="text-[17px] text-yj-sub">전화 예약·문의</span>
@@ -52,8 +62,8 @@ export const TodayStrip = ({ className }: { className?: string }) => {
  * 스크롤해도 따라오는 오늘 외래 + 전화하기 (데스크톱: 오른쪽 아래 알약, 모바일: 하단 바).
  * 페이지 맨 끝에 sticky로 두어 푸터 앞에서 멈추게 합니다.
  */
-export const TodayFloat = () => {
-  const t = useToday();
+export const TodayFloat = ({ holidays }: { holidays: number[] }) => {
+  const t = useToday(holidays);
   return (
     <div className="pointer-events-none sticky bottom-0 z-40 lg:bottom-8 lg:flex lg:justify-end lg:px-8">
     <div className="pointer-events-auto flex h-[72px] shadow-[0_-6px_20px_rgba(19,38,87,0.12)] lg:h-20 lg:overflow-hidden lg:rounded-full lg:shadow-[0_8px_28px_rgba(19,38,87,0.22)]">

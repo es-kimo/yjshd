@@ -1,4 +1,4 @@
-import { getLatestNotices, getLectureCategoryCounts } from "@/components/home/data";
+import { getLatestNotices, getLectureCategoryCounts, getUpcomingHolidays } from "@/components/home/data";
 import { BookCarousel, type Book } from "@/components/home/BookCarousel";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { CLINIC_HOURS, PHONE, PHONE_HREF } from "@/components/home/today";
@@ -149,7 +149,7 @@ const BOOKS: Book[] = [
 /* ── 페이지 ───────────────────────────────────────────── */
 
 export default async function Page() {
-  const [notices, lectureCounts] = await Promise.all([getLatestNotices(3), getLectureCategoryCounts()]);
+  const [notices, lectureCounts, holidays] = await Promise.all([getLatestNotices(3), getLectureCategoryCounts(), getUpcomingHolidays()]);
 
   return (
     <div style={{ fontFamily: FONT_STACK }} className="bg-white text-[17px] leading-[1.6] tracking-[-0.01em] text-yj-ink [word-break:keep-all] lg:text-[19px]">
@@ -169,7 +169,7 @@ export default async function Page() {
             </span>
           </h1>
         </div>
-        <TodayStrip className="relative -mt-16 ml-4 lg:absolute lg:-bottom-14 lg:right-0 lg:mt-0" />
+        <TodayStrip holidays={holidays} className="relative -mt-16 ml-4 lg:absolute lg:-bottom-14 lg:right-0 lg:mt-0" />
       </section>
 
       {/* 공지사항 + 진료시간 */}
@@ -443,7 +443,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <TodayFloat />
+      <TodayFloat holidays={holidays} />
     </div>
   );
 }
