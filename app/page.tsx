@@ -1,4 +1,4 @@
-import { getLatestNotices, getLectureCategoryCounts, getUpcomingHolidays } from "@/components/home/data";
+import { getLectureCategoryCounts, getUpcomingHolidays } from "@/components/home/data";
 import { BookCarousel, type Book } from "@/components/home/BookCarousel";
 import { ClosureLink, ClosureNotice } from "@/components/home/ClosureLink";
 import { HomeHeader } from "@/components/home/HomeHeader";
@@ -22,10 +22,10 @@ import corridor from "@/content/1.소개/3.연세정성내과 소개/img/2022_�
 
 export const metadata: Metadata = {
   title: "연세정성내과",
-  description: "강서구청 앞, 내과와 인공신장실. 야간 투석 월·수·금.",
+  description: "강서경찰서 앞, 내과와 인공신장실. 야간 투석 월·수·금.",
   openGraph: {
     title: "연세정성내과",
-    description: "강서구청 앞, 내과와 인공신장실. 야간 투석 월·수·금.",
+    description: "강서경찰서 앞, 내과와 인공신장실. 야간 투석 월·수·금.",
     images: [{ url: "/home/dialysis-room.jpg", width: 1440, height: 1081, alt: "연세정성내과 인공신장실" }],
   },
 };
@@ -150,7 +150,7 @@ const BOOKS: Book[] = [
 /* ── 페이지 ───────────────────────────────────────────── */
 
 export default async function Page() {
-  const [notices, lectureCounts, holidays] = await Promise.all([getLatestNotices(3), getLectureCategoryCounts(), getUpcomingHolidays()]);
+  const [lectureCounts, holidays] = await Promise.all([getLectureCategoryCounts(), getUpcomingHolidays()]);
 
   return (
     <div style={{ fontFamily: FONT_STACK }} className="bg-white text-[17px] leading-[1.6] tracking-[-0.01em] text-yj-ink [word-break:keep-all] lg:text-[19px]">
@@ -164,42 +164,18 @@ export default async function Page() {
           <h1 className="absolute left-5 right-5 top-10 text-[34px] font-bold leading-[1.28] tracking-[-0.04em] text-white lg:left-20 lg:top-[150px] lg:max-w-[640px] lg:text-[64px] lg:leading-[1.22] lg:tracking-[-0.035em]">
             연세정성내과의원
             <br />
-            <span className="text-white/65">
-              강서구청 앞,
-              <br className="lg:hidden" /> 내과와 인공신장실
-            </span>
+            <span className="text-white/65">내과와 인공신장실</span>
           </h1>
         </div>
         <TodayStrip holidays={holidays} className="relative -mt-16 ml-4 lg:absolute lg:-bottom-14 lg:right-0 lg:mt-0" />
       </section>
 
-      {/* 공지사항 + 진료시간 */}
-      <section className="flex flex-col pt-16 lg:flex-row lg:gap-[72px] lg:pt-36">
-        <div className="px-5 lg:flex-1 lg:pl-20 lg:pr-0">
-          <div className="mb-3 flex items-baseline justify-between lg:mb-6">
-            <Title>공지사항</Title>
-            <More href="/4.게시판">게시판 전체</More>
-          </div>
-          <ul>
-            {notices.map((n) => (
-              <li key={n.href} className="border-t border-yj-line">
-                <Link href={n.href} className="block py-5 lg:py-[26px]">
-                  <div className="mb-1.5 flex items-center gap-2.5 lg:mb-2 lg:gap-3">
-                    <span className="text-[15px] text-yj-sub lg:text-base">{n.date}</span>
-                    {n.isClosure && <span className="rounded-full border-[1.5px] border-yj-navy px-2.5 text-[13px] font-semibold text-yj-navy lg:text-sm">휴진</span>}
-                  </div>
-                  <div className="text-[19px] font-bold tracking-[-0.02em] lg:text-[22px]">{n.title}</div>
-                  {n.summary && <div className="mt-0.5 text-base text-yj-sub lg:mt-1 lg:text-lg">{n.summary}</div>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-10 pl-4 lg:mt-0 lg:w-[720px] lg:flex-none lg:pl-0">
-          <div className="rounded-l-3xl bg-yj-panel px-5 pb-7 pt-8 lg:rounded-l-[32px] lg:py-14 lg:pl-14 lg:pr-20">
-            <Title className="mb-5 lg:mb-7">진료시간</Title>
-            <table className="w-full border-collapse">
+      {/* 진료시간: 데스크톱에서는 왼쪽에 제목·안내, 오른쪽에 표 */}
+      <section className="pt-16 lg:pt-36">
+        <div className="pl-4 lg:pl-20">
+          <div className="rounded-l-3xl bg-yj-panel px-5 pb-7 pt-8 lg:grid lg:grid-cols-[440px_1fr] lg:grid-rows-[auto_auto_1fr] lg:gap-x-20 lg:rounded-l-[32px] lg:py-14 lg:pl-14 lg:pr-20">
+            <Title className="mb-5 lg:col-start-1 lg:row-start-1 lg:mb-0">진료시간</Title>
+            <table className="w-full border-collapse lg:col-start-2 lg:row-span-3 lg:row-start-1">
               <thead>
                 <tr className="text-sm font-semibold text-yj-sub lg:text-base">
                   <th className="w-[92px] pb-2.5 text-left font-semibold lg:w-[190px] lg:pb-3">구분</th>
@@ -227,12 +203,12 @@ export default async function Page() {
                 ))}
               </tbody>
             </table>
-            <p className="mt-3.5 text-[15px] text-yj-sub lg:mt-4 lg:text-[17px]">
+            <p className="mt-3.5 text-[15px] text-yj-sub lg:col-start-1 lg:row-start-2 lg:mt-5 lg:text-[17px]">
               점심시간 {CLINIC_HOURS.lunch}
-              <br className="lg:hidden" />
-              <span className="hidden lg:inline"> · </span>휴진일에도 인공신장실은 정상 진료합니다.
+              <br />
+              휴진일에도 인공신장실은 정상 진료합니다.
             </p>
-            <ClosureNotice className="mt-4 lg:mt-5" />
+            <ClosureNotice className="mt-4 lg:col-start-1 lg:row-start-3 lg:mt-6 lg:self-start" />
           </div>
         </div>
       </section>
@@ -281,7 +257,7 @@ export default async function Page() {
             <span className="text-white/60">신장내과 전문의</span>
           </h2>
           <p className="mt-5 text-[17px] leading-[1.75] text-white/90 lg:mt-8 lg:text-[21px]">
-            개원을 준비하며 늘 머릿속에 맴돌던 단어, <b className="text-white">Bona fide</b>. 진실하다, 성실하다, 사이비가 아니라 진짜다. 단 한 번의 만남이라도 늘 정성을 다하겠습니다.
+            지난 25년여 동안 수련의, 전문의, 교수, 연구자로 쌓은 지식과 경험으로 지역 주민의 건강과 삶의 질에 도움이 되고자 개원했습니다.
           </p>
           <p className="mt-2.5 text-sm text-white/65 lg:mt-3.5 lg:text-[17px]">원장 인사말, 2020.06.08</p>
           <dl className="mt-6 flex flex-col gap-3 border-t border-white/20 pt-5 text-base lg:mt-10 lg:flex-row lg:gap-12 lg:pt-7 lg:text-[19px]">
@@ -401,7 +377,7 @@ export default async function Page() {
       {/* 오시는 길 */}
       <section id="visit" className="scroll-mt-20 px-5 pb-[72px] pt-[88px] lg:flex lg:items-stretch lg:gap-16 lg:px-20 lg:pb-20 lg:pt-40">
         <div className="lg:flex-1">
-          <Title sub="강서구청 앞 횡단보도 건너편">오시는 길</Title>
+          <Title sub="강서경찰서 앞 횡단보도 건너편">오시는 길</Title>
           <div className="relative mt-5 h-[220px] overflow-hidden rounded-[22px] bg-yj-panel lg:hidden">
             <Image src={corridor} alt="병원 입구 복도" fill sizes="100vw" className="object-cover" />
           </div>
