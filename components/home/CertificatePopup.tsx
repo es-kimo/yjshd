@@ -61,7 +61,8 @@ export const CertificatePopup = ({ fontFamily }: { fontFamily?: string }) => {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        {/* 카드 없이 어두운 배경 위에 인증서만 띄웁니다. 빈 곳은 모두 배경이라 어디를 눌러도 닫힙니다. */}
         <Dialog.Content
           aria-describedby={undefined}
           // 열릴 때 ✕ 버튼에 포커스 테두리가 생기지 않도록 팝업 자체에 포커스를 둡니다.
@@ -70,31 +71,25 @@ export const CertificatePopup = ({ fontFamily }: { fontFamily?: string }) => {
             (e.currentTarget as HTMLElement).focus();
           }}
           style={{ fontFamily }}
-          className="fixed left-1/2 top-1/2 z-[60] flex max-h-[calc(100dvh-40px)] w-[calc(100vw-40px)] max-w-[720px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl bg-white tracking-[-0.01em] text-yj-ink shadow-[0_20px_60px_rgba(10,18,40,0.35)] [word-break:keep-all] focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+          className="fixed left-1/2 top-1/2 z-[60] w-[calc(100vw-32px)] max-w-[720px] -translate-x-1/2 -translate-y-1/2 tracking-[-0.01em] text-white [word-break:keep-all] focus:outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
         >
-          <div className="flex items-start justify-between gap-3 py-4 pl-5 pr-3 lg:py-5 lg:pl-8 lg:pr-5">
-            <Dialog.Title className="pt-1 text-[21px] font-bold leading-[1.35] tracking-[-0.03em] lg:text-[28px]">
-              고혈압·당뇨병 적정성 평가
-              <br />
-              <span className="text-yj-navy">1등급 기관 선정</span>
-            </Dialog.Title>
-            <Dialog.Close aria-label="닫기" className="flex h-12 w-12 flex-none items-center justify-center rounded-full text-yj-sub hover:bg-yj-panel">
-              <X className="h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
+          <div className="flex items-center justify-between gap-3 pb-2 pl-1 lg:pb-3">
+            <Dialog.Title className="text-base font-semibold lg:text-lg">고혈압·당뇨병 적정성 평가 1등급 기관 선정</Dialog.Title>
+            <Dialog.Close aria-label="닫기" className="-mr-2 flex h-11 w-11 flex-none items-center justify-center rounded-full opacity-80 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+              <X className="h-7 w-7" aria-hidden="true" />
             </Dialog.Close>
           </div>
-          <div className="min-h-0 overflow-y-auto">
-            <Image
-              src={certificates}
-              alt="건강보험심사평가원 2주기 3차 고혈압 적정성 평가 1등급 기관, 당뇨병 적정성 평가 1등급 기관 인증서. 기관명 연세정성내과의원, 평가기간 2025년 3월부터 2026년 2월."
-              sizes="(min-width: 760px) 720px, calc(100vw - 40px)"
-              className="h-auto w-full"
-            />
-          </div>
-          <div className="flex border-t border-yj-line text-base font-semibold lg:text-lg">
-            <button type="button" onClick={hideToday} className="h-14 flex-1 text-yj-sub hover:bg-yj-panel lg:h-16">
+          <Image
+            src={certificates}
+            alt="건강보험심사평가원 2주기 3차 고혈압 적정성 평가 1등급 기관, 당뇨병 적정성 평가 1등급 기관 인증서. 기관명 연세정성내과의원, 평가기간 2025년 3월부터 2026년 2월."
+            sizes="(min-width: 752px) 720px, calc(100vw - 32px)"
+            className="max-h-[calc(100dvh-140px)] w-full rounded-md object-contain"
+          />
+          <div className="flex justify-between pt-1 text-[15px] lg:pt-2 lg:text-base">
+            <button type="button" onClick={hideToday} className="h-11 px-1 text-white/75 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
               오늘 하루 보지 않기
             </button>
-            <Dialog.Close className="h-14 flex-1 border-l border-yj-line font-bold hover:bg-yj-panel lg:h-16">닫기</Dialog.Close>
+            <Dialog.Close className="h-11 px-1 font-semibold transition-colors hover:text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">닫기</Dialog.Close>
           </div>
         </Dialog.Content>
       </Dialog.Portal>
