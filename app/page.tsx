@@ -1,4 +1,5 @@
 import { getLectureCategoryCounts, getUpcomingHolidays } from "@/components/home/data";
+import { CertificatePopup } from "@/components/home/CertificatePopup";
 import { BookCarousel, type Book } from "@/components/home/BookCarousel";
 import { ClosureLink, ClosureNotice } from "@/components/home/ClosureLink";
 import { HomeHeader } from "@/components/home/HomeHeader";
@@ -155,6 +156,7 @@ export default async function Page() {
   return (
     <div style={{ fontFamily: FONT_STACK }} className="bg-white text-[17px] leading-[1.6] tracking-[-0.01em] text-yj-ink [word-break:keep-all] lg:text-[19px]">
       <HomeHeader />
+      <CertificatePopup fontFamily={FONT_STACK} />
 
       {/* 히어로: 사진 한 장 + 오늘 진료 띠 */}
       <section className="relative">
